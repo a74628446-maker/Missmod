@@ -1,0 +1,59 @@
+// Gradle конфигурация для Minecraft Forge 1.12.2
+buildscript {
+    repositories {
+        jcenter()
+        maven { url = "http://files.minecraftforge.net/maven" }
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle.forge'
+apply plugin: 'maven-publish'
+
+version = "1.0"
+group = "com.missmod" // http://maven.apache.org/guides/mini/guide-naming-conventions.html
+archivesBaseName = "MissChanceMod"
+
+sourceCompatibility = targetCompatibility = "1.8"
+compileJava {
+    sourceCompatibility = targetCompatibility = "1.8"
+}
+
+minecraft {
+    version = "1.12.2-14.23.5.2860"
+    runDir = "run"
+    mappings = "snapshot_20171003"
+    useDepAts = true
+}
+
+dependencies {
+    // Нет дополнительных зависимостей для базового мода
+}
+
+processResources {
+    // Обработка ресурсов
+    inputs.property "version", project.version
+    inputs.property "mcversion", minecraft.version
+
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version':project.version, 'mcversion':minecraft.version
+    }
+
+    from(sourceSets.main.resources.srcDirs) {
+        exclude 'mcmod.info'
+    }
+}
+
+// Конфигурация для запуска в IDE
+idea {
+    module {
+        inheritOutputDirs = true
+    }
+}
+
+jar {
+    archiveName = "MissChanceMod-1.12.2-1.0.jar"
+}
